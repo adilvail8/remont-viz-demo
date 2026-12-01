@@ -8,10 +8,11 @@
 <meta name="description" content="Соберите отделку комнаты или санузла в 3D, посмотрите до и после и получите примерную смету.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M7 24V13l9-6 9 6v11h-6v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=mx4nbu7l">
+<link rel="stylesheet" href="css/app.css?v=mx4nprrb">
 <script type="importmap">{"imports":{"three":"./vendor/r170/three.module.min.js"}}</script>
 </head>
 <body>
@@ -36,16 +37,16 @@
         <button type="button" data-room="bath">Санузел</button>
       </div>
       <button type="button" class="pill main" id="beforeAfter" aria-pressed="false">До и после</button>
+      <button type="button" class="pill" id="drawBtn">Чертёж</button>
+      <button type="button" class="pill panel-btn" id="panelBtn" aria-expanded="true">Скрыть панель</button>
     </div>
     <div class="over bl">
-      <button type="button" class="pill" data-view="overview">Общий вид</button>
+      <button type="button" class="pill" data-view="overview" aria-label="Общий вид">Общий</button>
       <button type="button" class="pill" data-view="inside">Изнутри</button>
       <button type="button" class="pill" data-view="side">Сбоку</button>
       <button type="button" class="pill" data-view="top">Сверху</button>
       <button type="button" class="pill" id="night" aria-pressed="false">Вечер</button>
-      <button type="button" class="pill" id="drawBtn">Чертёж</button>
     </div>
-    <button type="button" class="pill panel-btn" id="panelBtn" aria-expanded="true">Скрыть панель</button>
   </div>
   <aside class="panel">
     <nav id="tabs" role="tablist"></nav>
@@ -73,6 +74,6 @@
   <div class="draw-foot"><button type="button" class="solid" id="drawPrint">Печать или PDF, все листы</button><button type="button" class="ghost" id="drawSvg">Скачать лист SVG</button></div>
 </dialog>
 <div id="print"></div>
-<script type="module" src="js/main.js?v=mx4nbu7l"></script>
+<script type="module" src="js/main.js?v=mx4nprrb"></script>
 </body>
 </html>
