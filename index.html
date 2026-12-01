@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Визуализатор ремонта: 3D и смета</title>
+<meta name="description" content="Соберите отделку комнаты или санузла в 3D, посмотрите до и после и получите примерную смету.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M7 24V13l9-6 9 6v11h-6v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=mx4nbu7l">
+<script type="importmap">{"imports":{"three":"./vendor/r170/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <b class="brand" id="brand"></b>
+  <span class="tagline" id="tagline"></span>
+  <span class="demo" id="demo" hidden>демо, цены тестовые</span>
+</header>
+<main>
+  <div class="stage">
+    <div id="view"></div>
+    <div class="boot" aria-hidden="true"><i></i><span>Загружаем 3D</span></div>
+    <div id="compare" hidden>
+      <span class="lab before">До</span><span class="lab after">После</span>
+      <div id="handle" role="slider" tabindex="0" aria-label="Граница до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+    </div>
+    <div class="over tl">
+      <div class="seg" role="group" aria-label="Помещение">
+        <button type="button" data-room="living">Гостиная</button>
+        <button type="button" data-room="bedroom">Спальня</button>
+        <button type="button" data-room="office">Кабинет</button>
+        <button type="button" data-room="bath">Санузел</button>
+      </div>
+      <button type="button" class="pill main" id="beforeAfter" aria-pressed="false">До и после</button>
+    </div>
+    <div class="over bl">
+      <button type="button" class="pill" data-view="overview">Общий вид</button>
+      <button type="button" class="pill" data-view="inside">Изнутри</button>
+      <button type="button" class="pill" data-view="side">Сбоку</button>
+      <button type="button" class="pill" data-view="top">Сверху</button>
+      <button type="button" class="pill" id="night" aria-pressed="false">Вечер</button>
+      <button type="button" class="pill" id="drawBtn">Чертёж</button>
+    </div>
+    <button type="button" class="pill panel-btn" id="panelBtn" aria-expanded="true">Скрыть панель</button>
+  </div>
+  <aside class="panel">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="tabbody"></div>
+    <div class="price">
+      <div class="nums"><small>Ориентировочно</small><b id="prTotal"></b><small id="prRange"></small><small id="prExtra"></small></div>
+      <div class="btns"><button type="button" class="ghost" id="share">Ссылка</button><button type="button" class="solid" id="ask">Получить расчёт</button></div>
+    </div>
+  </aside>
+</main>
+<dialog id="lead">
+  <form id="leadForm">
+    <button type="button" id="leadClose" class="x" aria-label="Закрыть">×</button>
+    <h2>Отправить проект мастеру</h2>
+    <ul id="leadSum"></ul>
+    <label>Имя<input name="name" autocomplete="name" maxlength="60"></label>
+    <label class="check" id="leadAll"><input type="checkbox" name="all"> Отправить всю квартиру</label>
+    <label>Комментарий<textarea name="comment" rows="2" maxlength="300" placeholder="Район, сроки, пожелания"></textarea></label>
+    <button class="wa wide" type="submit">Отправить в WhatsApp</button>
+  </form>
+</dialog>
+<dialog id="drawing" aria-label="Чертёж">
+  <div class="draw-head"><div id="drawTabs" class="chips"></div><button type="button" id="drawClose" class="x" aria-label="Закрыть">×</button></div>
+  <div id="drawSheet" title="Нажмите, чтобы увеличить"></div>
+  <div class="draw-foot"><button type="button" class="solid" id="drawPrint">Печать или PDF, все листы</button><button type="button" class="ghost" id="drawSvg">Скачать лист SVG</button></div>
+</dialog>
+<div id="print"></div>
+<script type="module" src="js/main.js?v=mx4nbu7l"></script>
+</body>
+</html>
